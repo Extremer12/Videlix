@@ -1,0 +1,34 @@
+
+## 🔧 API Endpoints
+
+- `GET /health` - Estado del servidor
+- `POST /api/download/info` - Obtener información del video
+- `POST /api/download/start` - Iniciar descarga
+- `GET /api/download/status/:id` - Estado de descarga
+- `GET /api/download/list` - Lista de descargas
+
+## 🤝 Contribuciones
+
+Las contribuciones son bienvenidas. Por favor:
+
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para más detalles.
+
+## ⚠️ Disclaimer
+
+Esta aplicación es solo para uso educativo y personal. Respeta los términos de servicio de YouTube y las leyes de derechos de autor de tu país.
+
+## 👨‍💻 Autor
+
+**Extremer12** - [GitHub](https://github.com/Extremer12)
+
+---
+
+⭐ ¡Dale una estrella si te gusta el proyecto!

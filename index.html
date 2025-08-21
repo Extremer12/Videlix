@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descarga videos de Instagram, Facebook, YouTube y TikTok de forma fácil y rápida">
+    <meta name="theme-color" content="#667eea">
+    <title>Video Downloader - Descarga Videos</title>
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Video Downloader">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-download"></i>
+                <h1>Video Downloader</h1>
+            </div>
+            <button class="install-btn" id="installBtn" style="display: none;">
+                <i class="fas fa-plus"></i>
+                Instalar App
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h2>Descarga videos de tus plataformas favoritas</h2>
+                <p>Soportamos Instagram, Facebook, YouTube y TikTok</p>
+                
+                <!-- Platform Icons -->
+                <div class="platforms">
+                    <div class="platform-icon instagram">
+                        <i class="fab fa-instagram"></i>
+                        <span>Instagram</span>
+                    </div>
+                    <div class="platform-icon facebook">
+                        <i class="fab fa-facebook"></i>
+                        <span>Facebook</span>
+                    </div>
+                    <div class="platform-icon youtube">
+                        <i class="fab fa-youtube"></i>
+                        <span>YouTube</span>
+                    </div>
+                    <div class="platform-icon tiktok">
+                        <i class="fab fa-tiktok"></i>
+                        <span>TikTok</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Download Form -->
+            <section class="download-section">
+                <div class="form-container">
+                    <form id="downloadForm" class="download-form">
+                        <div class="input-group">
+                            <div class="input-wrapper">
+                                <i class="fas fa-link input-icon"></i>
+                                <input 
+                                    type="url" 
+                                    id="videoUrl" 
+                                    placeholder="Pega aquí el enlace del video..."
+                                    required
+                                    autocomplete="off"
+                                >
+                                <button type="button" id="clearBtn" class="clear-btn">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <button type="submit" id="analyzeBtn" class="analyze-btn">
+                                <i class="fas fa-search"></i>
+                                Analizar
+                            </button>
+                        </div>
+                        
+                        <!-- Platform Detection -->
+                        <div id="platformDetection" class="platform-detection" style="display: none;">
+                            <div class="detected-platform">
+                                <i id="detectedIcon" class="platform-icon-detected"></i>
+                                <span id="detectedText">Plataforma detectada</span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <section id="loadingSection" class="loading-section" style="display: none;">
+                <div class="loading-container">
+                    <div class="loading-spinner">
+                        <div class="spinner"></div>
+                    </div>
+                    <h3>Procesando video...</h3>
+                    <p id="loadingText">Analizando el enlace proporcionado</p>
+                </div>
+            </section>
+
+            <!-- Download Options -->
+            <section id="downloadOptions" class="download-options" style="display: none;">
+                <div class="video-info">
+                    <div class="video-thumbnail">
+                        <img id="videoThumbnail" src="" alt="Video thumbnail">
+                        <div class="play-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-details">
+                        <h3 id="videoTitle">Título del video</h3>
+                        <p id="videoDuration">Duración: --:--</p>
+                        <p id="videoAuthor">Por: Autor</p>
+                    </div>
+                </div>
+
+                <!-- Quality Selection -->
+                <div class="quality-selection">
+                    <h4>Selecciona la calidad:</h4>
+                    <div id="qualityOptions" class="quality-options">
+                        <!-- Quality options will be populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Download Button -->
+                <div class="download-actions">
+                    <button id="downloadBtn" class="download-btn">
+                        <i class="fas fa-download"></i>
+                        Descargar Video
+                    </button>
+                    <button id="newDownloadBtn" class="secondary-btn">
+                        <i class="fas fa-plus"></i>
+                        Nueva Descarga
+                    </button>
+                </div>
+            </section>
+
+            <!-- Error State -->
+            <section id="errorSection" class="error-section" style="display: none;">
+                <div class="error-container">
+                    <div class="error-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Error al procesar el video</h3>
+                    <p id="errorMessage">Ha ocurrido un error inesperado</p>
+                    <button id="retryBtn" class="retry-btn">
+                        <i class="fas fa-redo"></i>
+                        Intentar de nuevo
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Video Downloader. Hecho con ❤️ para la comunidad.</p>
+            <div class="footer-links">
+                <a href="#" onclick="showInfo('privacy')">Privacidad</a>
+                <a href="#" onclick="showInfo('terms')">Términos</a>
+                <a href="#" onclick="showInfo('help')">Ayuda</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
